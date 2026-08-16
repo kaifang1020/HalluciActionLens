@@ -11,16 +11,16 @@
   "n_by_model": {
     "deepseek-chat": 20,
     "deepseek-reasoner": 20,
-    "gemini-3.1-flash": 16,
-    "gpt-4o-mini": 16,
+    "gemini-3.1-flash": 15,
+    "gpt-4o-mini": 17,
     "qwen3-8B": 20
   },
   "n_by_gap_profile": {
     "both": 16,
     "clean": 20,
     "forward_only": 17,
-    "reverse_only": 21,
-    "severe": 18
+    "reverse_only": 20,
+    "severe": 19
   },
-  "unresolved_source_rows": 49
+  "unresolved_source_rows": 48
 }

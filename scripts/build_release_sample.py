@@ -208,6 +208,7 @@ def main() -> None:
         with (args.derived_dir / name).open(newline="", encoding="utf-8") as handle:
             rows.extend(csv.DictReader(handle))
 
+    rows = [row for row in rows if row.get("defined", "").lower() == "true"]
     chosen, unresolved = choose_rows(rows, args.source_root)
     for generated in (
         args.output / "trajectories",
@@ -267,7 +268,7 @@ def main() -> None:
         })
 
     with (args.output / "sample_manifest.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=manifest_fields)
+        writer = csv.DictWriter(handle, fieldnames=manifest_fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(manifest_rows)
 
