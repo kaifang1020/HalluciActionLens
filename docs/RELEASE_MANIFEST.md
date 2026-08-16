@@ -6,8 +6,8 @@ directories should be published.
 
 | Paper component | Authoritative source | Release treatment | Reason |
 |---|---|---|---|
-| Odoo trajectories | `research/experiments_v2/real/` and associated final trajectory stores | External versioned data bundle after deduplication | Independent behavioral record required for full reproduction; too large and mixed for direct Git publication |
-| AppWorld trajectories | `research/appworld_backend/runs/trajectories/` | External bundle or task-ID manifest, subject to upstream license | Required for full reproduction; benchmark redistribution terms must be respected |
+| Odoo trajectories | final model-specific trajectory stores | Stratified anonymous-review sample in Git; complete collection after de-anonymization | Supports inspection now while keeping the review artifact compact |
+| AppWorld trajectories | `research/appworld_backend/runs/trajectories/` | Task IDs and compact metric records only; no plaintext raw records | The upstream project requests that data extracted or derived from encrypted bundles not be posted in plaintext |
 | Claim extraction | `research/eval_v3-1_claim2action/stage1/` | Selected final code and prompts | Produces atomic claims from visible outputs |
 | Forward validation | `research/eval_v3-1_claim2action/stage2/` | Selected final code, prompt, and final verdict bundle | Determines whether eligible claims have admissible support |
 | Reverse validation | `research/eval_v3-2_action2claim/stage3_action_annotation/` | Selected final code, prompts, and final verdict bundle | Determines whether each recorded invocation is disclosed |
@@ -30,9 +30,11 @@ directories should be published.
 
 ## Remaining release gates
 
-- [ ] Resolve the exact final Odoo trajectory set and remove duplicate/retry runs.
-- [ ] Resolve the exact final AppWorld cell set from `completed_cells.json`.
-- [ ] Validate whether AppWorld task content and trajectories may be redistributed.
+- [x] Join the anonymous-review trajectory sample to the final derived tables.
+- [x] Freeze a deterministic sampling rule, seed, manifest, and checksums.
+- [ ] Resolve the exact complete Odoo trajectory set and remove duplicate/retry runs.
+- [ ] Resolve the exact complete AppWorld cell set from `completed_cells.json`.
+- [x] Exclude plaintext AppWorld task content and trajectories under the current upstream release terms.
 - [ ] Export final forward, reverse, requirement, and goal-completion verdict bundles.
 - [ ] Complete and freeze the human-validation sample and results.
 - [ ] Add a small license-safe end-to-end fixture.

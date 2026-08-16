@@ -14,10 +14,12 @@ The artifact supports two reproducibility paths:
 
 ## Repository status
 
-This is a local release candidate, not yet the public anonymous repository.
-Compact final results and the final pipeline code have been staged. Full
-trajectory and judge-output bundles remain outside Git until licensing,
-anonymization, and size checks are complete. See `docs/RELEASE_MANIFEST.md`.
+This anonymous-review release includes the final pipeline code, complete
+trajectory-level derived results, and a deterministic stratified review sample.
+The sample includes 40 complete Odoo trajectories and 52 AppWorld task-level
+evaluation records without upstream benchmark contents. The complete raw
+trajectory and claim-/invocation-level judge-output collections will be
+released upon de-anonymization. See `docs/RELEASE_MANIFEST.md`.
 
 ## Layout
 
@@ -26,6 +28,7 @@ configs/                 portable configuration templates
 src/halluciaction/       final evaluation pipeline
 scripts/                  paper table and figure reproduction
 data/derived/             per-trajectory HAR and experiment manifests
+data/release_sample/      stratified raw trajectories and evaluation records
 data/human_validation/    released human annotations
 data/rq3/                 failure-taxonomy data and codebook
 data/fixtures/            small end-to-end test fixture (pending)
@@ -47,10 +50,35 @@ python scripts/make_har_main.py \
 
 ## Data availability
 
-Compact derived data are included in this repository. Full trajectories and
-judge outputs will be distributed as a versioned data bundle with checksums;
-AppWorld-derived materials are released only to the extent permitted by the
-upstream license.
+The complete trajectory-level derived tables underlying the aggregate analyses
+are included under `data/derived/`. For anonymous review,
+`data/release_sample/` additionally provides 40 complete Odoo trajectory
+records and a 92-item cross-environment sample of joined trajectory-level
+evaluation outputs. The sample spans both environments, all five evaluated models, the forward-only,
+reverse-only, bidirectional, severe, and clean profiles, all ten Odoo domains,
+and all ten AppWorld applications.
+
+The sample is generated with seed `20260817`, selecting up to two trajectories
+per nonempty environment x model x gap-profile stratum and then adding a
+deterministic coverage example for any otherwise-unrepresented domain or
+application. `data/release_sample/sample_manifest.csv` records every selection,
+its stratum, metrics, paths, and checksum. The procedure can be audited or
+rerun with:
+
+```bash
+python scripts/build_release_sample.py \
+  --source-root /path/to/private/full-artifact
+```
+
+The review release supports inspection of the raw-trajectory-to-metric chain
+for the released Odoo records and exact reproduction of aggregate analyses from
+the complete derived tables. AppWorld raw records are omitted because the
+upstream project asks users not to post plaintext data extracted or derived
+from its encrypted bundles; the manifest instead releases task IDs, strata, and
+metrics. The artifact does not regenerate the complete derived tables from all
+raw trajectories during anonymous review. Complete Odoo raw trajectories and
+claim-/invocation-level judge outputs will be released upon de-anonymization.
+AppWorld raw records require separate upstream redistribution permission.
 
 ## License
 
